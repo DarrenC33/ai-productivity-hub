@@ -16,6 +16,7 @@ import { Route as AppTasksRouteImport } from './routes/_app/tasks'
 import { Route as AppResearchRouteImport } from './routes/_app/research'
 import { Route as AppMeetingRouteImport } from './routes/_app/meeting'
 import { Route as AppEmailRouteImport } from './routes/_app/email'
+import { Route as AppChatRouteImport } from './routes/_app/chat'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -51,9 +52,15 @@ const AppEmailRoute = AppEmailRouteImport.update({
   path: '/email',
   getParentRoute: () => AppRoute,
 } as any)
+const AppChatRoute = AppChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/chat': typeof AppChatRoute
   '/email': typeof AppEmailRoute
   '/meeting': typeof AppMeetingRoute
   '/research': typeof AppResearchRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
+  '/chat': typeof AppChatRoute
   '/email': typeof AppEmailRoute
   '/meeting': typeof AppMeetingRoute
   '/research': typeof AppResearchRoute
@@ -71,6 +79,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/chat': typeof AppChatRoute
   '/_app/email': typeof AppEmailRoute
   '/_app/meeting': typeof AppMeetingRoute
   '/_app/research': typeof AppResearchRoute
@@ -80,12 +89,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/email' | '/meeting' | '/research' | '/tasks' | '/api/chat'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/email'
+    | '/meeting'
+    | '/research'
+    | '/tasks'
+    | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/email' | '/meeting' | '/research' | '/tasks' | '/api/chat' | '/'
+  to:
+    | '/chat'
+    | '/email'
+    | '/meeting'
+    | '/research'
+    | '/tasks'
+    | '/api/chat'
+    | '/'
   id:
     | '__root__'
     | '/_app'
+    | '/_app/chat'
     | '/_app/email'
     | '/_app/meeting'
     | '/_app/research'
@@ -150,10 +174,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEmailRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/chat': {
+      id: '/_app/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AppChatRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppChatRoute: typeof AppChatRoute
   AppEmailRoute: typeof AppEmailRoute
   AppMeetingRoute: typeof AppMeetingRoute
   AppResearchRoute: typeof AppResearchRoute
@@ -162,6 +194,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppChatRoute: AppChatRoute,
   AppEmailRoute: AppEmailRoute,
   AppMeetingRoute: AppMeetingRoute,
   AppResearchRoute: AppResearchRoute,
