@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "AI-powered workplace assistant for emails, meeting notes, task planning, research, and chat. Automate busywork and focus on what matters.",
       },
-      { property: "og:title", content: "Workplace AI — AI Productivity Assistant" },
+      { property: "og:title", content: "Workplace AI — AI Productivity Assistant for Professionals" },
       {
         property: "og:description",
         content:
@@ -87,6 +87,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Workplace AI — AI Productivity Assistant for Professionals" },
+      { name: "description", content: "AI Productivity Hub automates workplace tasks for professionals with AI-powered tools." },
+      { property: "og:description", content: "AI Productivity Hub automates workplace tasks for professionals with AI-powered tools." },
+      { name: "twitter:description", content: "AI Productivity Hub automates workplace tasks for professionals with AI-powered tools." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3a16e0ef-ac2e-4c46-acca-bed7c9532a4c/id-preview-7e31dc87--7fd6b777-4478-4c03-9949-9d6d7d3f63f2.lovable.app-1779871082492.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3a16e0ef-ac2e-4c46-acca-bed7c9532a4c/id-preview-7e31dc87--7fd6b777-4478-4c03-9949-9d6d7d3f63f2.lovable.app-1779871082492.png" },
     ],
     links: [
       {
